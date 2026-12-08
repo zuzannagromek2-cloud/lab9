@@ -56,44 +56,88 @@ void deleteElement(Node* elementToRemove) {
      }
     else if (head != elementToRemove && elementToRemove->next == nullptr) { //usuniecie ostatniego
         Node* element = head;
+        while (element->next != elementToRemove) {
+            element = element->next;
+        }
 
-        delete elementToRemove;
+        element->next = nullptr;
+        lastAdded = element;
     }
     else { //usuniecie ze srodka
-        delete elementToRemove;
+        Node* element = head;
+        while (element->next != elementToRemove) {
+            element = element->next;
+        }
+        element->next = elementToRemove->next;
     }
+    delete elementToRemove;
 }
 
 int main() {
-    int n, key;
-    string data;
-    cout << "Enter the number of nodes: ";
-    cin >> n;
-
+   do{
     cout << "---MENU---" << endl;
     cout << "1. Add new element." << endl;
     cout << "2. Delete element." << endl;
     cout << "3. Show list." << endl;
     cout << "9. Exit program." << endl;
-
     int choice;
-do{
-    switch (choice) {
-    case 1:
-        insertNode(key, data);
-    
-    case 2:
-        deleteElement();
+    cout << "Coose option: " << endl;
+    cin >> choice;
+   
+        switch (choice) {
+        case 1:
+            int key;
+            string data;
+            cout << "Enter key:" << endl;
+            cin >> key;
+            cout << "Enter data:" << endl;
+            cin >> data;
 
-    case 3:
-        displayList();
+            insertNode(key, data);
+            break;
 
-    case 9:
-        cout << "Exiting program.." << endl;
- }
-    while (choice != 9);
+        case 2: {
+            if (head == nullptr) {
+                cout << "List is empty!" << endl;
+                break;
+            }
+            int position;
+            cout << "Witch element do you want to remove?" << endl;
+            cin >> position;
+            Node* elementToRemove = head;
+            int number = 1;
+            while (elementToRemove != nullptr && number < position) {
+                elementToRemove = elementToRemove->next;
+                number++;
+            }
+            if (position < 1 || elementToRemove == nullptr) {
+                cout << "Invalid element number" << endl;
+            }
+            else {
+                deleteElement(elementToRemove);
+                cout << "Element deleted!" << endl;
+            } break;
+        }
 
+        case 3:
+            displayList();
+            break;
+
+        case 9:
+            cout << "Exiting program.." << endl;
+            break;
+        default:
+            cout << "Invalid option!" << endl;
+        }
+        while (choice != 9);
+
+    } while (head != nullptr){
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+    }  lastAdded = nullptr;
 }
+
 
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
